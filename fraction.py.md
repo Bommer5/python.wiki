@@ -82,7 +82,11 @@ class Fraction:
     # ------------------ Surcharge des opérateurs ------------------
 
     def __add__(self, other):
-        """Surcharge de l'opérateur + pour les fractions."""
+        """Surcharge de l'opérateur + pour les fractions.      
+        PRE : Les deux objets (self et other) doivent être des instances de la classe Fraction.
+             Si l'un des objets n'est pas une instance de Fraction, une exception TypeError est levée.
+        POST : Retourne une nouvelle fraction représentant la somme des deux fractions, simplifiée.
+        """
         if not isinstance(other, Fraction):  # Vérifie que 'other' est bien une fraction
             raise TypeError("L'opération d'addition nécessite une autre fraction.")
         num = self.num * other.den + other.num * self.den
