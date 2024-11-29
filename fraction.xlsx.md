@@ -1,1 +1,1 @@
-[Télécharger le fichier Excel fraction.xlsx](../fraction.xlsx)
+[Télécharger le fichier Excel fraction.xlsx](/fraction.xlsx)
