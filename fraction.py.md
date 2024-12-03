@@ -1,4 +1,3 @@
-
 class Fraction:
     """Classe représentant une fraction et ses opérations."""
 
@@ -82,7 +81,8 @@ class Fraction:
     # ------------------ Surcharge des opérateurs ------------------
 
     def __add__(self, other):
-        """Surcharge de l'opérateur + pour les fractions.      
+        """Surcharge de l'opérateur + pour les fractions.
+        
         PRE : Les deux objets (self et other) doivent être des instances de la classe Fraction.
              Si l'un des objets n'est pas une instance de Fraction, une exception TypeError est levée.
         POST : Retourne une nouvelle fraction représentant la somme des deux fractions, simplifiée.
@@ -92,6 +92,7 @@ class Fraction:
         num = self.num * other.den + other.num * self.den
         den = self.den * other.den
         return Fraction(num, den)
+
 
 
     def __sub__(self, other):
@@ -194,71 +195,11 @@ class Fraction:
         return self.num == 1
 
     def is_adjacent_to(self, other):
-        """Vérifie si deux fractions diffèrent d'une fraction unitaire.
-        
-        PRE : Les deux fractions sont initialisées.
-        POST : Retourne True si les fractions diffèrent d'une fraction unitaire, sinon False.
-        """
-        diff = abs(self.num * other.den - other.num * self.den)
+        """Vérifie si deux fractions diffèrent d'une fraction unitaire."""
+        num1 = self.num * other.den
+        num2 = other.num * self.den
+        diff = abs(num1 - num2)  # Différence absolue des numérateurs croisés
+        # Si la différence est exactement égale à 1, les fractions sont adjacentes
         return diff == 1
-if __name__ == "__main__":
-    # Cas de tests avec différentes fractions
-    # Fraction = 0/5
-    f1 = Fraction(0, 5)
-    print(f1.as_mixed_number())  # Devrait afficher "0" (fraction nulle)
-    
-    # Fraction propre = 3/4
-    f2 = Fraction(3, 4)
-    print(f2.as_mixed_number())  # Devrait afficher "3/4" (pas de partie entière)
-    
-    # Fraction impropre = 7/3
-    f3 = Fraction(7, 3)
-    print(f3.as_mixed_number())  # Devrait afficher "2 1/3" (partie entière et fraction)
 
-    # Fraction entière = 5/1
-    f4 = Fraction(5, 1)
-    print(f4.as_mixed_number())  # Devrait afficher "5" (partie entière seule)
 
-    # Fraction entière simplifiée = 10/5
-    f5 = Fraction(10, 5)
-    print(f5.as_mixed_number())  # Devrait afficher "2" (partie entière)
-
-    # Fraction négative propre = -3/4
-    f6 = Fraction(-3, 4)
-    print(f6.as_mixed_number())  # Devrait afficher "-3/4" (pas de partie entière)
-
-    # Fraction négative impropre = -7/3
-    f7 = Fraction(-7, 3)
-    print(f7.as_mixed_number())  # Devrait afficher "-2 1/3" (partie entière et fraction)
-
-    # Fraction avec numérateur et dénominateur négatifs = -3/-4
-    f8 = Fraction(-3, -4)
-    print(f8.as_mixed_number())  # Devrait afficher "3/4" (les signes s'annulent)
-
-    # Fraction = 10/10 (fraction égale à 1)
-    f9 = Fraction(10, 10)
-    print(f9.as_mixed_number())  # Devrait afficher "1" (fraction simplifiée en entier)
-
-    # Addition de fractions = 7/3 + 3/4
-    f10 = Fraction(7, 3)
-    f11 = Fraction(3, 4)
-    print((f10 + f11))  # Devrait afficher la somme en forme de fraction mixte
-
-    # Soustraction de fractions = 7/3 - 3/4
-    print((f10 - f11))  # Devrait afficher la différence en forme de fraction mixte
-
-    # Multiplication de fractions = 7/3 * 3/4
-    print((f10 * f11))  # Devrait afficher le produit en forme de fraction mixte
-
-    # Division de fractions = 7/3 / 3/4
-    print((f10 / f11))  # Devrait afficher le quotient en forme de fraction mixte
-
-    # Exponentiation de fraction = (7/3) ** 2
-    print((f10 ** 2))  # Devrait afficher le carré de la fraction
-
-    # Comparaison de fractions = 7/3 == 14/6
-    f12 = Fraction(14, 6)
-    print(f10 == f12)  # Devrait afficher True car 7/3 == 14/6 (simplifié)
-
-    # Test de conversion en float = 7/3
-    print(float(f10))  # Devrait afficher le résultat décimal de 7/3
