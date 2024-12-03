@@ -1,1 +1,1 @@
-regardez dans le code parce que ici ça bug
+[regardez dans le code parce que ici ça bug](https://github.com/Bommer5/python/blob/main/fraction%20(4).xlsx)
